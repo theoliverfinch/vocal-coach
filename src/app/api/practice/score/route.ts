@@ -100,8 +100,8 @@ Please score this response on the ${dimension} dimension and provide specific fe
       const message = await anthropic.messages.create({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 1000,
+        system: SCORING_PROMPT,
         messages: [
-          { role: 'system', content: SCORING_PROMPT },
           { role: 'user', content: userPrompt }
         ]
       });
